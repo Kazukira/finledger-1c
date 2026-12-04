@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+*.log
+*.tmp
+*.bak
+
+backups/
+.idea/
+.vscode/
+.DS_Store

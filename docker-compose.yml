@@ -1,0 +1,27 @@
+
+services:
+  postgres:
+    image: postgres:17.11-bookworm
+    container_name: finledger-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: finledger
+      POSTGRES_USER: finledger_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+
+    volumes:
+      - finledger_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finledger_app -d finledger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  finledger_data:
+    driver: local
